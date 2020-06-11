@@ -7,6 +7,7 @@
 - edit `~/.bash_profile` `JAVA_HOME` var with the correct path for example:
 `export JAVA_HOME=/usr/libexec/java_home -v jdk-11.0.7`
 
+- lombok
 
 ## How to build server docker
 ```bash
