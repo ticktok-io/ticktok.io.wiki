@@ -1,22 +1,28 @@
 ## prerequisites
+- Java 11
+- Docker 
 
-# Mac developers
-- install java 11 follow - https://www.oracle.com/java/technologies/javase-jdk11-downloads.html
-- find which java (mac):
-  - `/usr/libexec/java_home -V`
+### Make Java 11 default on Mac
+- find which java:
+  - ```/usr/libexec/java_home -V```
 - edit `~/.bash_profile` `JAVA_HOME` var with the correct path for example:
-`export JAVA_HOME=/usr/libexec/java_home -v jdk-11.0.7`
+```export JAVA_HOME=/usr/libexec/java_home -v jdk-11.0.7```
 
-- lombok
+### IntelliJ users
+- Make sure lombok plugin is installed 
+- Preferences | Build, Execution, Deployment | Compiler | Annotation Processors -> Mark 'Enable annotation processing'
 
-## How to build server docker
+## Run tests
 ```bash
-$ cd dashboard
-$ npm install 
-$ npm run build
-$ cd ..
-$ docker-compose up -d
-$ ./gradlew build
-$ docker build -t app .
+docker-compose up -d
+./gradlew build
 ```
 
+## Run with UI
+```bash
+git clone git@github.com:ticktok-io/ticktok-ui.git
+cd ticktok-ui
+npm install
+npm start
+```
+Access the UI from localhost:3000
